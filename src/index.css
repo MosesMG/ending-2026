@@ -1,0 +1,210 @@
+@import 'tailwindcss';
+
+/* -------------------------------------------------------------------------- */
+/* Tokens du thème : palette et typographies définies dans le cahier des charges */
+/* -------------------------------------------------------------------------- */
+@theme {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+
+  --color-night: #0b0f1a;
+  --color-night-soft: #111a2b;
+  --color-gold: #d4af37;
+  --color-gold-light: #f3dfa2;
+  --color-wine: #7b1e2b;
+  --color-pine: #1c4535;
+  --color-ivory: #f7f2e7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--color-night);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(212 175 55 / 35%);
+    color: #fff;
+  }
+
+  /* Scrollbar discrète, dans l'esprit du thème */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-night);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(212 175 55 / 25%);
+    border-radius: 999px;
+    border: 3px solid var(--color-night);
+  }
+}
+
+@layer components {
+  /* Grain très subtil plaqué sur l'ensemble de la page */
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    opacity: 0.045;
+    mix-blend-mode: screen;
+  }
+
+  /* Surface vitrée réutilisée par les cartes et panneaux */
+  .glass-card {
+    background: linear-gradient(
+      145deg,
+      rgb(255 255 255 / 6%),
+      rgb(255 255 255 / 1.5%) 60%,
+      rgb(212 175 55 / 3%)
+    );
+    border: 1px solid rgb(255 255 255 / 9%);
+    backdrop-filter: blur(16px);
+  }
+
+  /* Dégradé doré pour les mots mis en valeur */
+  .gold-text {
+    background: linear-gradient(105deg, #b78b28 5%, #f6e7b4 45%, #cfaa48 75%, #f6e7b4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Bouton principal : bandeau de lumière qui balaie le bouton au survol */
+  .shine-button {
+    position: relative;
+    overflow: hidden;
+  }
+  .shine-button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 25%,
+      rgb(255 255 255 / 45%) 50%,
+      transparent 75%
+    );
+    transform: translateX(-130%) skewX(-18deg);
+    transition: transform 900ms ease;
+    pointer-events: none;
+  }
+  .shine-button:hover::after,
+  .shine-button:focus-visible::after {
+    transform: translateX(130%) skewX(-18deg);
+  }
+
+  /* Flocon animé : les variables sont injectées par le composant Snowfall */
+  .snowflake {
+    position: absolute;
+    top: 0;
+    border-radius: 9999px;
+    background: #fff;
+    opacity: var(--flake-opacity, 0.6);
+    animation: snow-fall var(--fall-duration, 20s) linear var(--fall-delay, 0s)
+      infinite;
+    will-change: transform;
+  }
+
+  /* Étoile qui scintille dans le fond du hero */
+  .star {
+    animation: twinkle var(--twinkle-duration, 4s) ease-in-out var(--twinkle-delay, 0s)
+      infinite;
+  }
+
+  /* Guirlande : les ampoules restent éteintes jusqu'à l'activation */
+  .bulb-core {
+    fill: #6b6a68;
+    transition: fill 600ms ease, filter 600ms ease;
+  }
+  .bulb-halo {
+    opacity: 0;
+    transition: opacity 700ms ease;
+  }
+  .lights-on .bulb-core {
+    fill: var(--bulb-color, #f3dfa2);
+    filter: drop-shadow(0 0 6px var(--bulb-color, #f3dfa2));
+    animation: bulb-pulse var(--bulb-duration, 3s) ease-in-out var(--bulb-delay, 0s)
+      infinite;
+  }
+  .lights-on .bulb-halo {
+    opacity: 0.55;
+    animation: halo-breathe var(--bulb-duration, 3s) ease-in-out var(--bulb-delay, 0s)
+      infinite;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Animations                                                                  */
+/* -------------------------------------------------------------------------- */
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), 112vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes bulb-pulse {
+  0%,
+  100% {
+    opacity: 0.82;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes halo-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.2);
+  }
+}
+
+/* Respect des préférences d'accessibilité du système */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .snowflake,
+  .star,
+  .lights-on .bulb-core,
+  .lights-on .bulb-halo {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

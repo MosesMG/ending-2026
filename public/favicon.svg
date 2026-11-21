@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <!-- Or doux repris de la palette du site -->
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b78b28" />
+      <stop offset="0.5" stop-color="#f6e7b4" />
+      <stop offset="1" stop-color="#d4af37" />
+    </linearGradient>
+    <radialGradient id="night" cx="0.5" cy="0.25" r="0.9">
+      <stop offset="0" stop-color="#162139" />
+      <stop offset="1" stop-color="#0b0f1a" />
+    </radialGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="16" fill="url(#night)" />
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="url(#gold)" stroke-opacity="0.45" />
+
+  <!-- Icône Snowflake de Lucide (https://lucide.dev/icons/snowflake), mise à l'échelle -->
+  <g transform="translate(12 12) scale(1.6667)" fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m10 20-1.25-2.5L6 18" />
+    <path d="M10 4 8.75 6.5 6 6" />
+    <path d="m14 20 1.25-2.5L18 18" />
+    <path d="m14 4 1.25 2.5L18 6" />
+    <path d="m17 21-3-6h-4" />
+    <path d="m17 3-3 6 1.5 3" />
+    <path d="M2 12h6.5L10 9" />
+    <path d="m20 10-1.5 2 1.5 2" />
+    <path d="M22 12h-6.5L14 15" />
+    <path d="m4 10 1.5 2L4 14" />
+    <path d="m7 21 3-6-1.5-3" />
+    <path d="m7 3 3 6h4" />
+  </g>
+
+  <!-- Deux petites étoiles pour la touche festive -->
+  <circle cx="47" cy="16" r="1.4" fill="#f6e7b4" opacity="0.8" />
+  <circle cx="17" cy="49" r="1.1" fill="#f6e7b4" opacity="0.6" />
+</svg>
