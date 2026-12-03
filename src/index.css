@@ -127,6 +127,9 @@
     transition: fill 600ms ease, filter 600ms ease;
   }
   .bulb-halo {
+    /* En SVG, l'origine par défaut est le coin du SVG : on la ramène au centre du halo */
+    transform-box: fill-box;
+    transform-origin: center;
     opacity: 0;
     transition: opacity 700ms ease;
   }
@@ -140,6 +143,116 @@
     opacity: 0.55;
     animation: halo-breathe var(--bulb-duration, 3s) ease-in-out var(--bulb-delay, 0s)
       infinite;
+  }
+
+  /* Boule de Noël suspendue : elle se balance depuis son point d'accroche */
+  .ornament {
+    transform-origin: top center;
+    animation: swing var(--swing-duration, 6s) ease-in-out var(--swing-delay, 0s) infinite
+      alternate;
+  }
+  .ornament-ball {
+    background: radial-gradient(
+      circle at 34% 30%,
+      rgb(255 255 255 / 85%) 0 5%,
+      var(--ball-light) 16%,
+      var(--ball-mid) 55%,
+      var(--ball-dark) 100%
+    );
+    box-shadow:
+      0 0 26px var(--ball-glow),
+      inset -6px -8px 14px rgb(0 0 0 / 35%);
+  }
+
+  /* Étoile filante : invisible la plupart du temps, elle traverse le ciel par moments */
+  .shooting-star {
+    position: absolute;
+    width: 150px;
+    height: 1.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgb(243 223 162 / 0%), rgb(243 223 162 / 85%) 85%, #fff);
+    opacity: 0;
+    animation: shooting-star var(--shoot-duration, 13s) ease-in var(--shoot-delay, 0s) infinite;
+  }
+
+  /* Village d'hiver : fenêtres qui vacillent, fumée des cheminées, sapin du village */
+  .village-window {
+    fill: #f2b866;
+    opacity: 0.8;
+    animation: window-flicker var(--flicker-duration, 7s) ease-in-out var(--flicker-delay, 0s)
+      infinite;
+    transition:
+      fill 800ms ease,
+      filter 800ms ease;
+  }
+  .lights-on .village-window {
+    fill: #ffd889;
+    filter: drop-shadow(0 0 5px rgb(255 196 107 / 90%));
+  }
+  .village-bulb {
+    opacity: 0;
+    transition: opacity 800ms ease;
+  }
+  .lights-on .village-bulb {
+    opacity: 1;
+    filter: drop-shadow(0 0 3px var(--bulb-color, #f3dfa2));
+    animation: bulb-pulse var(--bulb-duration, 3s) ease-in-out var(--bulb-delay, 0s) infinite;
+  }
+  .chimney-smoke {
+    filter: blur(3px);
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: smoke-rise var(--smoke-duration, 6s) ease-out var(--smoke-delay, 0s) infinite;
+  }
+  .snow-glint {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle var(--twinkle-duration, 4s) ease-in-out var(--twinkle-delay, 0s)
+      infinite;
+  }
+
+  /* Halo qui suit le curseur sur les cartes */
+  .spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgb(243 223 162 / 9%),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+
+  /* Petit bourrelet de neige posé sur le haut d'un panneau */
+  .snow-cap {
+    position: relative;
+  }
+  .snow-cap::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 18px;
+    right: 18px;
+    height: 24px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23d5dde8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 21 C8 15 22 11 40 11 C60 11 70 6 95 6 C125 6 135 10 160 9 C190 8 200 3 235 4 C270 5 280 9 310 8 C340 7 352 2 385 3 C420 4 430 9 460 8 C490 7 505 4 535 6 C565 8 590 14 600 21 L600 22 C585 23 560 23 545 23 C538 23 537 31 531 31 C525 31 524 23 517 23 L365 23 C357 23 357 28 351 28 C345 28 345 23 337 23 L160 23 C152 23 152 35 145 35 C138 35 138 23 130 23 C80 23 30 23 0 22 Z' fill='url(%23s)'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+    filter: drop-shadow(0 3px 4px rgb(0 0 0 / 35%));
+    opacity: 0.9;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Case du jour dans le calendrier de l'Avent */
+  .advent-today {
+    animation: today-glow 2.8s ease-in-out infinite;
   }
 }
 
@@ -189,6 +302,75 @@
   }
 }
 
+@keyframes swing {
+  from {
+    transform: rotate(calc(var(--swing-angle, 4deg) * -1));
+  }
+  to {
+    transform: rotate(var(--swing-angle, 4deg));
+  }
+}
+
+@keyframes shooting-star {
+  0%,
+  86% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(24deg);
+  }
+  88% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate3d(320px, 142px, 0) rotate(24deg);
+  }
+}
+
+@keyframes window-flicker {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  40% {
+    opacity: 0.95;
+  }
+  46% {
+    opacity: 0.7;
+  }
+  52% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  15% {
+    opacity: 0.32;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(16px, -52px) scale(1.9);
+  }
+}
+
+@keyframes today-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgb(212 175 55 / 55%),
+      0 0 18px rgb(212 175 55 / 22%);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgb(243 223 162 / 90%),
+      0 0 34px rgb(212 175 55 / 48%);
+  }
+}
+
 /* Respect des préférences d'accessibilité du système */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -198,8 +380,20 @@
   .snowflake,
   .star,
   .lights-on .bulb-core,
-  .lights-on .bulb-halo {
+  .lights-on .bulb-halo,
+  .ornament,
+  .shooting-star,
+  .village-window,
+  .lights-on .village-bulb,
+  .chimney-smoke,
+  .snow-glint,
+  .advent-today {
     animation: none !important;
+  }
+
+  /* Sans animation, les flocons restent immobiles, répartis sur tout l'écran */
+  .snowflake {
+    top: var(--flake-top, 50%);
   }
 
   *,
